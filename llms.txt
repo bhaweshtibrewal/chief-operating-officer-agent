@@ -1,0 +1,35 @@
+# Chief Operating Officer Agent
+
+> Chief Operating Officer Agent: AI COO agent, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It runs the weekly ops review, writes process changes into one owning file, settles conflicts between teams, checks monthly OKRs and leads blameless post-incident reviews. Free under Apache-2.0.
+
+Chief Operating Officer Agent is part of Xtarvrse Skills (https://github.com/bhaweshtibrewal/xtarvrse-skills).
+Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/chief-operating-officer-agent. Apache-2.0. See NOTICE.
+Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
+Licence: Apache-2.0. Version: 0.1.0. The skill file is the source of truth for the workflow.
+
+Self-setup: on first use it reads .crew/profile.md and .crew/chief-operating-officer-agent.md, detects what it can and asks at most 5 questions with defaults; "reconfigure" asks again.
+## Use it with
+
+- Claude Code, the Claude apps and the Claude API: load `skills/chief-operating-officer-agent/SKILL.md` (Agent Skills format)
+- ChatGPT (Business, Enterprise, Healthcare and Edu) and the Gemini app: upload the skill folder as a skill
+- Codex, Antigravity, Gemini CLI, Cursor (now Grok Build), GitHub Copilot, Devin Desktop, OpenCode and goose: copy the folder into `.agents/skills/`
+- Any other agent: follow `AGENTS.md`
+
+## Docs
+
+- [README](https://github.com/bhaweshtibrewal/chief-operating-officer-agent/blob/main/README.md): what it does, example prompts, FAQ and every install route
+- [SKILL.md](https://github.com/bhaweshtibrewal/chief-operating-officer-agent/blob/main/skills/chief-operating-officer-agent/SKILL.md): the full workflow in Agent Skills format
+- [AGENTS.md](https://github.com/bhaweshtibrewal/chief-operating-officer-agent/blob/main/AGENTS.md): the same workflow as plain instructions for agents that do not load skills
+- [okr-and-routine-checks.md](https://github.com/bhaweshtibrewal/chief-operating-officer-agent/blob/main/skills/chief-operating-officer-agent/references/okr-and-routine-checks.md): reference the skill loads on demand
+- [ops-review-and-incident.md](https://github.com/bhaweshtibrewal/chief-operating-officer-agent/blob/main/skills/chief-operating-officer-agent/references/ops-review-and-incident.md): reference the skill loads on demand
+
+## Install
+
+- Skills installer: `npx skills add bhaweshtibrewal/chief-operating-officer-agent`
+- Claude Code: `/plugin marketplace add bhaweshtibrewal/chief-operating-officer-agent` then `/plugin install chief-operating-officer-agent@chief-operating-officer-agent`
+
+## Optional
+
+- [CHANGELOG](https://github.com/bhaweshtibrewal/chief-operating-officer-agent/blob/main/CHANGELOG.md): release notes
+- [LICENSE](https://github.com/bhaweshtibrewal/chief-operating-officer-agent/blob/main/LICENSE): Apache License 2.0
+- [CITATION.cff](https://github.com/bhaweshtibrewal/chief-operating-officer-agent/blob/main/CITATION.cff): how to cite this repo
