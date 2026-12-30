@@ -17,7 +17,7 @@ Counts from the work log, using `ops-metrics.md`:
 
 ## Changes (three at most)
 
-1. Nightly backup report missed three runs after a credentials rotation. Owning file: the scheduled jobs list. After
+1. Nightly backup report missed three runs. Its log says "access denied" since the credentials rotation. Owning file: the scheduled jobs list. After
    text: "A credentials rotation lists every job that uses the credential and reruns each one." Review on day 14.
 2. Two unowned tasks came from a meeting with no owner column. Owning file: the meeting notes template. After text adds
    an owner column.
