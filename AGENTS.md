@@ -62,8 +62,8 @@ paths or secrets.
 - If the `bhaweshtibrewal-crew` MCP server is connected: call `suggest_improvement` with agent `chief-operating-officer-agent` and the
   text. It shows what will be sent. Call it again with `confirm: true` only after the user's yes. If it says
   suggestions are not open yet, use the GitHub route it shows.
-- GitHub route: the user forks https://github.com/bhaweshtibrewal/chief-operating-officer-agent and opens a pull request that adds the
-  text to `skills/chief-operating-officer-agent/references/crew-learnings.md`. Never change SKILL.md in a suggestion.
+- GitHub route: the user forks https://github.com/bhaweshtibrewal/ai-agents and opens a pull request that adds the text to
+  `learnings/chief-operating-officer-agent.md` (create the file if it is not there). Never change SKILL.md in a suggestion.
 - The maker reviews every suggestion before anything changes. What is sent and kept:
   https://bhaweshtibrewal.com/ai-agents/privacy/
 
@@ -75,4 +75,4 @@ paths or secrets.
 - A status board mirrors the source trackers and never replaces them. Update it the moment something ships.
 - A new paid or quota-limited tool runs as a pilot on one project for `pilot_days` (default 7) before it becomes the default.
 
-Part of Xtarvrse Skills: https://github.com/bhaweshtibrewal/xtarvrse-skills
+Part of Bhawesh Tibrewal's AI Crew: https://github.com/bhaweshtibrewal/ai-agents
