@@ -1,5 +1,5 @@
 {
-  "description": "Chief Operating Officer Agent: AI COO agent, a free, open-source AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It runs the weekly ops review, writes process changes into one owning file, settles conflicts between teams, checks monthly OKRs and leads blameless post-incident reviews. Apache-2.0.",
+  "description": "Chief Operating Officer Agent: a free, open-source AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It counts which promises were kept, names the cause that costs the most days, gives one fix to try and checks later if it worked. It also runs incident reviews. Apache-2.0.",
   "homepage": "https://bhaweshtibrewal.com/ai-agents/chief-operating-officer-agent/",
   "topics": [
     "coo",

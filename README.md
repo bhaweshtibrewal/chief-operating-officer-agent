@@ -7,62 +7,60 @@
 
 # Chief Operating Officer Agent: AI COO agent
 
-<h3>When work keeps slipping between teams, get the process fixed and written down.</h3>
+<h3>Find out why you keep being late and if the last fix worked.</h3>
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
-<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.4.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/chief-operating-officer-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.5.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/chief-operating-officer-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
-<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="From the worked example: a backup report missed three runs, then the rule that stops it happening again." width="100%"></picture></p>
+<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="A captured run of slips.py on invented lists: 11 of 20 promises kept, waiting cost 24 days but its fix looks better since, one fix is too early to judge and the one thing to fix now is wrong guesses." width="100%"></picture></p>
 
 </div>
 
-**Chief Operating Officer Agent** is a free, open-source AI agent skill. It runs a weekly ops review, writes each process change into its owning file, settles team conflicts and leads blameless incident reviews. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
+**Chief Operating Officer Agent** is a free, open-source AI agent skill. It counts which promises were kept, names the cause that costs the most days, gives one fix to try and checks later if it worked. It also runs incident reviews and approves scheduled jobs. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
 ## What it does
 
-<h3>Two teams, one week, one decision</h3>
+<h3>One cause, one fix, then a check</h3>
 
-<img align="right" src="assets/row-1.svg" alt="Two teams, one week, one decision: quoted from the worked example" width="470">
+A chat gives you five process tips. Here a small script counts your own late promises by cause and names the one that
+costs the most days. Weeks later it compares before and since and tells you to keep the fix, wait or take it out. The
+picture above is a real run on the invented lists in `examples/`.
 
-It decides by what the launch depends on and writes the reason where both teams see it.
+<h3>Fifteen minutes on a Friday</h3>
 
-<br clear="all">
-
-<h3>A rule changes in one place</h3>
-
-<img align="right" src="assets/row-2.svg" alt="A rule changes in one place: quoted from the worked example" width="470">
-
-Each process change names the failure behind it, the file that owns the rule and the exact words before and after.
-
-<br clear="all">
-
-<h3>Incident reviews that blame no one</h3>
-
-<img align="right" src="assets/row-3.svg" alt="Incident reviews that blame no one: quoted from the worked example" width="470">
-
-The review names the system reason and the change that stops a repeat, never a person.
-
-<br clear="all">
+The guide shows where promises hide in mail, calendar and code, gives twelve causes with a first fix for each and
+drafts the message to whoever waited.
 
 **What it won't do:** running the day or dispatching agents (use the [Chief of Staff Agent](https://github.com/bhaweshtibrewal/chief-of-staff-agent)) or daily checks, accounts and renewals (use the [Operations Manager Agent](https://github.com/bhaweshtibrewal/operations-manager-agent)).
 
 <details>
 <summary><b>Everything it does, in full</b></summary>
 
-The skill turns your coding agent into the chief operating officer for a team of people and AI agents. It:
+1. **The Friday review.** Kept and late promises, the cause that costs the most days and one change.
+2. **The check of a fix.** Before and since, with "too early" when there are too few promises.
+3. **Incident reviews.** Times, impact, the system reason and one change with an owner. Never a name.
+4. **Scheduled jobs.** Eight checks before a job runs alone at night.
+5. **Pilots.** A week on one project before a paid tool spreads.
+6. **With several teams.** The full weekly review, conflicts over a file or a week and OKRs.
 
-1. Runs a weekly ops review with six defined metrics: cycle time, sent-back rate, unowned-task age, escalation age,
-   missed scheduled runs and refusals.
-2. Writes each process change into the one file that owns the rule with a before and after template.
-3. Settles conflicts between teams by the current priorities.
-4. Writes and checks monthly OKRs: two to four key results, each with a target, a deadline and a data source.
-5. Leads blameless post-incident reviews and approves scheduled jobs with a safety check.
-6. **Self-setup.** On first use it reads `.crew/profile.md` and `.crew/chief-operating-officer-agent.md`, detects what it can and asks at most 5 questions with defaults (never a secret, never over your edits).
+Both worked examples are in `references/`.
 
-The references folder holds the ops review and incident templates plus the OKR and routine checklists.
+</details>
+
+<details>
+<summary><b>Repeat the runs on this page</b></summary>
+
+The terminal at the top is a captured run of the files in this repo. Nothing in it was edited, long lines are only
+wrapped. To repeat it:
+
+```bash
+git clone https://github.com/bhaweshtibrewal/chief-operating-officer-agent
+cd chief-operating-officer-agent/examples
+python3 -I ../skills/chief-operating-officer-agent/scripts/slips.py promises.csv --fixes fixes.csv --today 2026-05-08
+```
 
 </details>
 
@@ -96,28 +94,30 @@ Setup lines for other clients are in the [MCP server README](https://github.com/
 ## First run
 
 Install it and ask for a task. The first time, it looks for `.crew/profile.md` (facts every crew member shares) and
-`.crew/chief-operating-officer-agent.md` (this role's answers). If they are missing it detects what it can from your project, asks at most
-5 short questions with a default for each and shows what it will save before saving it. Say "skip" to use the
-defaults and get the task done now, or "reconfigure" later to change the answers. It never stores a secret (only the
+`.crew/chief-operating-officer-agent.md` (this role's answers). If they are missing it uses its
+defaults, does the task and then offers to save your answers, showing every line first. Say "reconfigure" later to
+change them. It never stores a secret (only the
 name of an environment variable) and never overwrites a line you edited.
 
 ## How it works
 
-1. The skill is one folder: `skills/chief-operating-officer-agent/SKILL.md` plus 2 reference files that load only when a step needs them.
+1. The skill is one folder: `skills/chief-operating-officer-agent/SKILL.md` plus 9 reference files that load only when a step needs them.
 2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
 3. It follows the written workflow step by step and asks only for what is missing.
-4. The skill is plain Markdown: no binary, no background process and no account.
+4. The skill is Markdown plus `scripts/slips.py`, Python with the standard library only. It uses no network, no background
+   process and no account.
 
 ## Rules it follows
 
 From `SKILL.md`, word for word:
 
-- Blameless. When something fails, the system failed. Name the gap, never a person or an agent.
-- One rule lives in one file. Other files point to it.
-- Cap process changes at three per week. Tie every change to the failure behind it.
-- Never route around a refusal from a safety check or permission system. Treat it as a signal and report it.
-- Decisions that change what the leader asked for go back to the leader with options.
-- Short, plain sentences.
+- One change at a time. A change with no failure behind it waits.
+- Counts, never percentages, below ten items. A better count is not proof and you say so.
+- Blameless. When something fails, name the gap, never a person or an agent.
+- `due` is the first date the other side heard. A moved date does not erase a slip.
+- A rule that did not help comes out. One rule lives in one file.
+- Never route around a refusal from a safety check or permission system. Report it.
+- A change to what the person asked for goes back to them with options.
 
 </details>
 
@@ -128,16 +128,18 @@ From `SKILL.md`, word for word:
 
 The skill loads when a request looks like one of these:
 
-- "Run the weekly ops review."
+- "We keep being late. Why?"
+- "Run the weekly ops review." (fifteen minutes, one founder or a team)
+- "Did the new rule help?"
 - "This hand-off failed twice. Fix the process."
-- "Marketing and engineering both want the release week. Decide."
-- "Check our OKRs for the month."
 - "Write the post-incident review for yesterday's outage."
 - "Approve this new scheduled job."
+- "Marketing and engineering both want the release week. Decide." or "Check our OKRs for the month."
 
 ## Example prompts
 
 ```text
+Here is what I promised in the last six weeks and when it was done. Why am I always late?
 Here is this week's work log. Run the ops review and propose up to three process changes.
 Two teams both claim the release week. Here are their asks. Decide and write it up.
 Write a blameless post-incident review for this outage timeline.
@@ -185,7 +187,7 @@ mkdir -p ~/.agents/skills && cp -R chief-operating-officer-agent/skills/chief-op
 
 ### What is Chief Operating Officer Agent?
 
-Chief Operating Officer Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It runs a weekly ops review, writes each process change into its owning file, settles team conflicts and leads blameless incident reviews.
+Chief Operating Officer Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It counts which promises were kept, names the cause that costs the most days, gives one fix to try and checks later if it worked. It also runs incident reviews.
 
 ### Is Chief Operating Officer Agent a Claude skill?
 
@@ -263,6 +265,9 @@ Installer commands change between versions. If one fails, check it against your 
 
 ```text
 skills/chief-operating-officer-agent/SKILL.md          the workflow (Agent Skills format)
+skills/chief-operating-officer-agent/scripts/slips.py   why promises slip and if the last fix worked
+tests/                            standard-library tests (python3 -I tests/run_all.py)
+examples/                         invented input files for the runs on this page
 AGENTS.md                         the same workflow for other agents
 tools/check_repo.py               lint: leaks, ids, contact details, house style
 .claude-plugin/plugin.json        plugin manifest

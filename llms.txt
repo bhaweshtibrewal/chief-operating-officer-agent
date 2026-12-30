@@ -1,13 +1,13 @@
 # Chief Operating Officer Agent
 
-> Chief Operating Officer Agent: AI COO agent, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It runs the weekly ops review, writes process changes into one owning file, settles conflicts between teams, checks monthly OKRs and leads blameless post-incident reviews. Free under Apache-2.0.
+> Chief Operating Officer Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It counts which promises were kept, names the cause that costs the most days, gives one fix to try and checks later if it worked. It also runs incident reviews. Free under Apache-2.0.
 
 Chief Operating Officer Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/chief-operating-officer-agent. Apache-2.0. See NOTICE.
 Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
-Licence: Apache-2.0. Version: 0.4.0. The skill file is the source of truth for the workflow.
+Licence: Apache-2.0. Version: 0.5.0. The skill file is the source of truth for the workflow.
 
-Self-setup: on first use it reads .crew/profile.md and .crew/chief-operating-officer-agent.md, detects what it can and asks at most 5 questions with defaults; "reconfigure" asks again.
+Self-setup: on first use it reads .crew/profile.md and .crew/chief-operating-officer-agent.md, uses defaults, does the task and offers to save the answers after; "reconfigure" asks again.
 ## Use it with
 
 - Claude Code, the Claude apps and the Claude API: load `skills/chief-operating-officer-agent/SKILL.md` (Agent Skills format)

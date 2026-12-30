@@ -2,6 +2,13 @@
 
 All notable changes to Chief operating officer are listed here. Versions follow semantic versioning.
 
+## v0.5.0
+
+- New: `slips.py` counts kept and late promises, names the cause that costs the most days, gives one fix and compares the time before a fix with the time since. It says when there are too few promises to judge and when a fix should come out.
+- New: `references/friday-fifteen.md`, with where promises hide, twelve causes with a first fix each and the message to whoever waited.
+- The path for one founder comes first. The routines for several teams moved word for word into `references/running-with-teams.md`. `SKILL.md` is shorter and gives a result before it asks questions.
+- The worked example is six weeks of one small company. The team example is kept as `worked-example-team.md`.
+
 ## v0.4.0
 
 - The worked example is corrected: what it says now follows from its own numbers and sources.

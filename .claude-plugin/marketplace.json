@@ -1,6 +1,6 @@
 {
   "name": "chief-operating-officer-agent",
-  "description": "Use when work keeps slipping between teams: a hand-off that failed twice, two teams that want the same release week, a weekly ops review, a monthly OKR check, a post-incident review after an outage or a new scheduled job that needs approval. Works for companies run by people and AI agents together. Counts what slipped with links, makes at most three process changes a week, writes each into the one file that owns the rule and keeps incident reviews free of blame. Not for running the day or dispatching agents (use chief-of-staff-agent) or for daily checks, accounts and renewals (use operations-manager-agent).",
+  "description": "Use when work keeps slipping: promises come late every week, a hand-off failed twice, you want a weekly ops review in fifteen minutes, two teams want the same release week, a monthly OKR check, a post-incident review after an outage or a new scheduled job that needs approval. Works for one founder and for companies run by people and AI agents together. A small script counts which promises were kept, names the cause that costs the most days, gives the one fix to try and checks later if that fix worked or should come out. Keeps incident reviews free of blame. Not for running the day or dispatching agents (use chief-of-staff-agent) or for daily checks, accounts and renewals (use operations-manager-agent).",
   "owner": {
     "name": "Bhawesh Tibrewal"
   },
@@ -8,7 +8,7 @@
     {
       "name": "chief-operating-officer-agent",
       "source": "./",
-      "description": "Use when work keeps slipping between teams: a hand-off that failed twice, two teams that want the same release week, a weekly ops review, a monthly OKR check, a post-incident review after an outage or a new scheduled job that needs approval. Works for companies run by people and AI agents together. Counts what slipped with links, makes at most three process changes a week, writes each into the one file that owns the rule and keeps incident reviews free of blame. Not for running the day or dispatching agents (use chief-of-staff-agent) or for daily checks, accounts and renewals (use operations-manager-agent)."
+      "description": "Use when work keeps slipping: promises come late every week, a hand-off failed twice, you want a weekly ops review in fifteen minutes, two teams want the same release week, a monthly OKR check, a post-incident review after an outage or a new scheduled job that needs approval. Works for one founder and for companies run by people and AI agents together. A small script counts which promises were kept, names the cause that costs the most days, gives the one fix to try and checks later if that fix worked or should come out. Keeps incident reviews free of blame. Not for running the day or dispatching agents (use chief-of-staff-agent) or for daily checks, accounts and renewals (use operations-manager-agent)."
     }
   ]
 }
