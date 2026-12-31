@@ -2,6 +2,12 @@
 
 All notable changes to Chief operating officer are listed here. Versions follow semantic versioning.
 
+## v0.6.1
+
+- The page has a new title: "Chief Operating Officer: stop being late for the same reason twice". What it runs in stands in the first line under it.
+- New part "Make this agent better": how to report a wrong answer or change the text in the browser, without a terminal.
+- `tools/check_repo.py` is the crew's current copy.
+
 ## v0.6.0
 
 - New: `find_promises.py` drafts the list of promises from an export of your own sent mail (.mbox or .eml) or a WhatsApp chat. It works out the day from the day you wrote, in seven languages, leaves out quoted answers and signatures and marks lines that may be a meeting or somebody else's job. It runs on your machine, shows counts only and never writes over a file.
