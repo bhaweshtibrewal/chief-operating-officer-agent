@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
-  <img src="assets/header-light.png" alt="Chief Operating Officer Agent: Weekly ops reviews, owned process changes and blameless reviews. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+  <img src="assets/header-light.png" alt="Chief Operating Officer Agent: Find out why you keep being late and if the last fix worked. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
 # Chief Operating Officer Agent: AI COO agent
@@ -15,13 +15,37 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
-<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="A captured run of slips.py on invented lists: 11 of 20 promises kept, waiting cost 24 days but its fix looks better since, one fix is too early to judge and the one thing to fix now is wrong guesses." width="100%"></picture></p>
+<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="A captured run of slips.py on invented lists: 11 of 20 promises kept, what costs the most days, if a fix helped and the one to try now." width="100%"></picture></p>
 
 </div>
 
 **Chief Operating Officer Agent** is a free, open-source AI agent skill. It counts which promises were kept, names the cause that costs the most days, gives one fix to try and checks later if it worked. It also runs incident reviews and approves scheduled jobs. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
 ## What it does
+
+<h3>It finds your promises for you</h3>
+
+<img align="right" src="assets/row-1.svg" alt="It finds your promises for you: a captured run" width="470">
+
+Point it at an export of your sent mail or a WhatsApp chat. It works out which Friday you meant. You do not have to keep a list.
+
+<br clear="all">
+
+<h3>One cause, one fix, then a check</h3>
+
+<img align="right" src="assets/row-2.svg" alt="One cause, one fix, then a check: a captured run" width="470">
+
+It names one thing to change. Weeks later it compares before and since and says keep it, wait or take it out.
+
+<br clear="all">
+
+<h3>The message to whoever waited</h3>
+
+<img align="right" src="assets/row-3.svg" alt="The message to whoever waited: quoted from the worked example" width="470">
+
+It gives the reason, what changed and a date you can keep.
+
+<br clear="all">
 
 **What it won't do:** running the day or dispatching agents (use the [Chief of Staff Agent](https://github.com/bhaweshtibrewal/chief-of-staff-agent)) or daily checks, accounts and renewals (use the [Operations Manager Agent](https://github.com/bhaweshtibrewal/operations-manager-agent)).
 
@@ -66,13 +90,15 @@ Both worked examples are in `references/`.
 <details>
 <summary><b>Repeat the runs on this page</b></summary>
 
-The terminal at the top is a captured run of the files in this repo. Nothing in it was edited, long lines are only
-wrapped. To repeat it:
+Every terminal on this page is a captured run of the files in this repo. Nothing in it was edited, long lines are only
+wrapped. To repeat them:
 
 ```bash
 git clone https://github.com/bhaweshtibrewal/chief-operating-officer-agent
 cd chief-operating-officer-agent/examples
 python3 -I ../skills/chief-operating-officer-agent/scripts/slips.py promises.csv --fixes fixes.csv --today 2026-05-08
+python3 -I ../skills/chief-operating-officer-agent/scripts/find_promises.py sent.mbox --me Ana
+python3 -I ../skills/chief-operating-officer-agent/scripts/slips.py promises.csv --fixes fixes.csv --today 2026-05-08 | grep "ONE FIX"
 ```
 
 </details>
