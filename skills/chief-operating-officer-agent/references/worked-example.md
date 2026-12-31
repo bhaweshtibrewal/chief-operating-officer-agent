@@ -3,6 +3,29 @@
 Invented company and people. Company A is a founder and a part-time developer. The rows are in `examples/promises.csv`
 and `examples/fixes.csv` in the repo.
 
+## Where the list came from
+
+She had no list and did not remember four of the promises. The first draft came out of her sent mail (`examples/sent.mbox` has
+seven of the mails):
+
+```text
+$ python3 -I scripts/find_promises.py sent.mbox --me ana@... --out promises-draft.csv
+7 messages read, 6 from you, 2026-04-13 to 2026-04-28
+6 lines with a day: 4 read like your promise, 2 to check. Written to promises-draft.csv, nothing else changed
+```
+
+| item | due | next_sent | check |
+|---|---|---|---|
+| I'll send you the import guide by Friday. | 2026-04-17 | 2026-04-24 | |
+| I will come back to you on the discount on Monday, ... | 2026-04-20 | 2026-04-21 | |
+| Can you sign it by Thursday? | 2026-04-30 | 2026-04-28 | your promise, theirs or a meeting? |
+
+"By Friday" in a mail from Monday the 13th is the 17th. The next mail to the same person went out on the 24th: that is the import
+guide, seven days late. The last row is somebody else's job and goes out. Ten minutes for six weeks of mail, then she added
+two promises from calls.
+
+## The run
+
 `python3 -I scripts/slips.py promises.csv --fixes fixes.csv --today 2026-05-08` prints:
 
 ```text

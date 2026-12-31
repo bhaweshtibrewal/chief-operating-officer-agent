@@ -11,7 +11,9 @@ Invoice March,Company B,2026-04-08,2026-04-08,
 API sample,Company C,2026-05-01,,guess
 ```
 
-Every promise with a date that somebody else heard. Where they are:
+Every promise with a date that somebody else heard. `scripts/find_promises.py` drafts the list from sent mail and chats: it knows
+weekdays, tomorrow, next week, in 3 days and dates in seven languages and counts from the day you wrote. It cannot hear a
+call. Where the rest is:
 
 | Place | What to look for |
 |---|---|

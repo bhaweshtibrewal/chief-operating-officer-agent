@@ -15,11 +15,12 @@ slipping, change one thing and check later if it worked. You plan and review. Ot
 - `skills/chief-operating-officer-agent/SKILL.md`: the full workflow (the source of truth).
 - `skills/chief-operating-officer-agent/references/`: the Friday review with twelve causes, a worked example, incident
   reviews, the check for scheduled jobs, change templates and, for teams, metrics and OKRs.
-- `skills/chief-operating-officer-agent/scripts/slips.py`: standard-library helper (run with `python3 -I`).
+- `skills/chief-operating-officer-agent/scripts/find_promises.py` and `slips.py`: standard-library helpers (run with `python3 -I`).
 
 ## Workflow
 
-1. Collect the promises of the last weeks, kept and late: item, to, due, done, cause.
+1. Do not ask for a list. Run `find_promises.py` on an export of sent mail or a chat: it drafts item, to, due and a hint for done. Go
+   through it with the user, take out what is no promise and fill done and cause.
 2. Run `slips.py promises.csv --fixes fixes.csv`.
 3. Change one thing: the cause that costs the most days and has no working fix. Write it where it will be met.
 4. Note the change with its date. Judge it when the script says there is enough to judge. Take out what did not help.

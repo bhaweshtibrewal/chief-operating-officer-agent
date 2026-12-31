@@ -2,6 +2,11 @@
 
 All notable changes to Chief operating officer are listed here. Versions follow semantic versioning.
 
+## v0.6.0
+
+- New: `find_promises.py` drafts the list of promises from an export of your own sent mail (.mbox or .eml) or a WhatsApp chat. It works out the day from the day you wrote, in seven languages, leaves out quoted answers and signatures and marks lines that may be a meeting or somebody else's job. It runs on your machine, shows counts only and never writes over a file.
+- Changed: the agent no longer asks for a list nobody has. It asks for sent mail or a chat.
+
 ## v0.5.0
 
 - New: `slips.py` counts kept and late promises, names the cause that costs the most days, gives one fix and compares the time before a fix with the time since. It says when there are too few promises to judge and when a fix should come out.

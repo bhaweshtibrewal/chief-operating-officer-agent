@@ -11,7 +11,7 @@
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
-<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.5.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/chief-operating-officer-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.6.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/chief-operating-officer-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
@@ -22,6 +22,19 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 **Chief Operating Officer Agent** is a free, open-source AI agent skill. It counts which promises were kept, names the cause that costs the most days, gives one fix to try and checks later if it worked. It also runs incident reviews and approves scheduled jobs. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
 ## What it does
+
+<h3>It finds your promises, you do not have to keep a list</h3>
+
+Nobody writes down "I'll send it by Friday". Point it at an export of your sent mail or a WhatsApp chat:
+
+```text
+$ python3 -I find_promises.py sent.mbox --me <your address>
+7 messages read, 6 from you, 2026-04-13 to 2026-04-28
+6 lines with a day: 4 read like your promise, 2 to check. Written to promises-draft.csv, nothing else changed
+```
+
+It works out which Friday you meant from the day you wrote. It reads seven languages and marks what may be a meeting or
+somebody else's job. It runs on your machine and shows counts only. It cannot hear a promise made in a call.
 
 <h3>One cause, one fix, then a check</h3>
 
@@ -104,7 +117,7 @@ name of an environment variable) and never overwrites a line you edited.
 1. The skill is one folder: `skills/chief-operating-officer-agent/SKILL.md` plus 9 reference files that load only when a step needs them.
 2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
 3. It follows the written workflow step by step and asks only for what is missing.
-4. The skill is Markdown plus `scripts/slips.py`, Python with the standard library only. It uses no network, no background
+4. The skill is Markdown plus `scripts/find_promises.py` and `scripts/slips.py`, Python with the standard library only. It uses no network, no background
    process and no account.
 
 ## Rules it follows
@@ -116,8 +129,6 @@ From `SKILL.md`, word for word:
 - Blameless. When something fails, name the gap, never a person or an agent.
 - `due` is the first date the other side heard. A moved date does not erase a slip.
 - A rule that did not help comes out. One rule lives in one file.
-- Never route around a refusal from a safety check or permission system. Report it.
-- A change to what the person asked for goes back to them with options.
 
 </details>
 

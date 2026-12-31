@@ -5,7 +5,7 @@
 Chief Operating Officer Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/chief-operating-officer-agent. Apache-2.0. See NOTICE.
 Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
-Licence: Apache-2.0. Version: 0.5.0. The skill file is the source of truth for the workflow.
+Licence: Apache-2.0. Version: 0.6.0. The skill file is the source of truth for the workflow.
 
 Self-setup: on first use it reads .crew/profile.md and .crew/chief-operating-officer-agent.md, uses defaults, does the task and offers to save the answers after; "reconfigure" asks again.
 ## Use it with
@@ -22,6 +22,13 @@ Self-setup: on first use it reads .crew/profile.md and .crew/chief-operating-off
 - [AGENTS.md](https://github.com/bhaweshtibrewal/chief-operating-officer-agent/blob/main/AGENTS.md): the same workflow as plain instructions for agents that do not load skills
 - [okr-and-routine-checks.md](https://github.com/bhaweshtibrewal/chief-operating-officer-agent/blob/main/skills/chief-operating-officer-agent/references/okr-and-routine-checks.md): reference the skill loads on demand
 - [ops-review-and-incident.md](https://github.com/bhaweshtibrewal/chief-operating-officer-agent/blob/main/skills/chief-operating-officer-agent/references/ops-review-and-incident.md): reference the skill loads on demand
+- [audits-boards-and-pilots.md](https://github.com/bhaweshtibrewal/chief-operating-officer-agent/blob/main/skills/chief-operating-officer-agent/references/audits-boards-and-pilots.md): reference the skill loads on demand
+- [friday-fifteen.md](https://github.com/bhaweshtibrewal/chief-operating-officer-agent/blob/main/skills/chief-operating-officer-agent/references/friday-fifteen.md): reference the skill loads on demand
+- [ops-metrics.md](https://github.com/bhaweshtibrewal/chief-operating-officer-agent/blob/main/skills/chief-operating-officer-agent/references/ops-metrics.md): reference the skill loads on demand
+- [process-change-template.md](https://github.com/bhaweshtibrewal/chief-operating-officer-agent/blob/main/skills/chief-operating-officer-agent/references/process-change-template.md): reference the skill loads on demand
+- [running-with-teams.md](https://github.com/bhaweshtibrewal/chief-operating-officer-agent/blob/main/skills/chief-operating-officer-agent/references/running-with-teams.md): reference the skill loads on demand
+- [worked-example-team.md](https://github.com/bhaweshtibrewal/chief-operating-officer-agent/blob/main/skills/chief-operating-officer-agent/references/worked-example-team.md): reference the skill loads on demand
+- [worked-example.md](https://github.com/bhaweshtibrewal/chief-operating-officer-agent/blob/main/skills/chief-operating-officer-agent/references/worked-example.md): reference the skill loads on demand
 
 ## Install
 

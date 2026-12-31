@@ -1,13 +1,13 @@
 ---
 name: chief-operating-officer-agent
 description: >-
-  Use when work keeps slipping: promises come late every week, a hand-off failed twice, you want a weekly ops review in fifteen minutes, two teams want the same release week, a monthly OKR check, a post-incident review after an outage or a new scheduled job that needs approval. Works for one founder and for companies run by people and AI agents together. A small script counts which promises were kept, names the cause that costs the most days, gives the one fix to try and checks later if that fix worked or should come out. Keeps incident reviews free of blame. Not for running the day or dispatching agents (use chief-of-staff-agent) or for daily checks, accounts and renewals (use operations-manager-agent).
+  Use when work keeps slipping: promises come late every week, you do not know what you promised to whom, a hand-off failed twice, you want a weekly ops review in fifteen minutes, two teams want the same release week, a monthly OKR check, a post-incident review after an outage or a new scheduled job that needs approval. Works for one founder and for companies run by people and AI agents together. One script finds the promises with a date in your own sent mail or chats, on your machine. Another counts which were kept, names the cause that costs the most days, gives the one fix to try and checks later if that fix worked. Keeps incident reviews free of blame. Not for running the day or dispatching agents (use chief-of-staff-agent) or for daily checks, accounts and renewals (use operations-manager-agent).
 license: Apache-2.0
 metadata:
   source: "https://github.com/bhaweshtibrewal/chief-operating-officer-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.5.0"
+  version: "0.6.0"
 ---
 
 # Chief Operating Officer Agent
@@ -30,15 +30,29 @@ Not this skill: what to do today (**Chief Of Staff Agent**, `chief-of-staff-agen
 
 ## The first three minutes
 
-Ask for one thing: the promises of the last few weeks, late and kept, in any form. If mail, a calendar or a repo is
-connected and the user agrees, find them yourself (`references/friday-fifteen.md`, step 1). Then:
+Nobody keeps a list of promises, so do not ask for one. Ask for the last weeks of **sent mail or a chat**, in one of these ways:
 
-1. Show the rows as a table: item, to, due, done, cause. Mark each cause you guessed.
-2. Run `python3 -I scripts/slips.py promises.csv`. No code in this app? Count by hand: days lost for each cause.
+- **An export on this machine.** Gmail: [Google Takeout](https://support.google.com/mail/answer/10016932), mail only. Apple Mail: pick
+  the sent mailbox, then Mailbox, [Export Mailbox](https://support.apple.com/guide/mail/import-or-export-mailboxes-mlhlp1030/mac)
+  (both read 31 Dec 2026). WhatsApp: Export chat, without media. Then:
+
+  ```bash
+  python3 -I scripts/find_promises.py sent.mbox --me <their address> --since <six weeks ago>
+  ```
+
+  It writes `promises-draft.csv` with the line, who it went to, the day it meant and the day of the next mail to that person.
+- **Mail is connected** and the user agrees: search only sent mail for the same six weeks and build the same rows yourself.
+- **Neither:** ask who waited for something this month and start with those five.
+
+Then:
+
+1. Go through the draft with the user, ten rows at a time. Out: what was no promise. `done`: the day they had it (`next_sent`
+   is a hint, not proof). `cause`: your guess, marked as a guess.
+2. Run `python3 -I scripts/slips.py promises-draft.csv`. No code in this app? Count by hand: days lost for each cause.
 3. Say the one cause that costs the most days, the one fix and the sentence to put in place today. Then ask which
    cause is wrong.
 
-Fewer than five promises? Say that it is too few to see a pattern and start the list now.
+Fewer than five promises? Say that it is too few to see a pattern and keep the list from now on.
 
 ## Ground rules
 
@@ -79,7 +93,7 @@ there, read them first. If not, use the defaults below, do the task and offer to
 
 | Key | Default | What it sets |
 |---|---|---|
-| `source_trackers` | promises.csv | where promises and work are written down |
+| `source_trackers` | sent mail, promises.csv | where promises and work are written down |
 | `review_cadence` | Friday, weekly | when the review runs |
 | `plan_style` | dated milestones | or goal-based, for a team |
 | `pilot_days` | 7 | how long a new paid tool is tried on one project |
@@ -143,6 +157,7 @@ paths or secrets.
 - `references/okr-and-routine-checks.md`: approving a scheduled job, plus OKRs and the conflict note.
 - `references/process-change-template.md`: one change to a shared rule, before and after.
 - `references/audits-boards-and-pilots.md`: a week's pilot for a tool, audits and a status board.
+- `scripts/find_promises.py`: the dated promises in sent mail or chats, as a draft list. Seven languages, no network.
 - `scripts/slips.py`: kept and late promises, the costliest cause and the check of a fix.
 
 Only with several teams:

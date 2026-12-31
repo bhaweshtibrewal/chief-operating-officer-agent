@@ -1,0 +1,97 @@
+From ana@company-a.example Mon Apr  1 00:00:00 2026
+From: Ana <ana@company-a.example>
+To: lee@company-c.example
+Date: Mon, 13 Apr 2026 09:12:00 +0200
+Subject: Import guide
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Hi Lee,
+
+thanks for the call. I'll send you the import guide by Friday.
+The export fix is live.
+
+-- 
+Ana
+Office hours: Monday to Thursday
+
+
+From ana@company-a.example Fri Apr  1 00:00:00 2026
+From: Lee <lee@company-c.example>
+To: ana@company-a.example
+Date: Fri, 17 Apr 2026 08:00:00 +0200
+Subject: Re: Import guide
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+I will send our logo tomorrow.
+
+
+From ana@company-a.example Fri Apr  1 00:00:00 2026
+From: Ana <ana@company-a.example>
+To: kim@company-e.example
+Date: Fri, 17 Apr 2026 16:40:00 +0200
+Subject: Discount
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Hello Kim,
+
+I will come back to you on the discount on Monday, after I have
+checked the numbers.
+
+On Thu, 16 Apr 2026 at 10:00, Kim wrote:
+> Can you tell me by Friday?
+
+
+From ana@company-a.example Tue Apr  1 00:00:00 2026
+From: Ana <ana@company-a.example>
+To: kim@company-e.example
+Date: Tue, 21 Apr 2026 11:00:00 +0200
+Subject: Re: Discount
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Hello Kim, here is the answer: we stay at the list price.
+
+
+From ana@company-a.example Fri Apr  1 00:00:00 2026
+From: Ana <ana@company-a.example>
+To: lee@company-c.example
+Date: Fri, 24 Apr 2026 10:05:00 +0200
+Subject: Import guide, at last
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Hi Lee, the guide is attached. Sorry for the wait.
+You will have the API sample by 1 May.
+
+
+From ana@company-a.example Mon Apr  1 00:00:00 2026
+From: Ana <ana@company-a.example>
+To: max@company-b.example
+Date: Mon, 27 Apr 2026 09:00:00 +0200
+Subject: Contract
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Hello Max, wir schicken den Vertrag in 3 Tagen. Can you sign it by Thursday?
+
+
+From ana@company-a.example Tue Apr  1 00:00:00 2026
+From: Ana <ana@company-a.example>
+To: max@company-b.example
+Date: Tue, 28 Apr 2026 15:30:00 +0200
+Subject: Call
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Hello Max, talk to you next Tuesday.
+
