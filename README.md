@@ -23,7 +23,12 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 ## What it does
 
-<h3>It finds your promises, you do not have to keep a list</h3>
+**What it won't do:** running the day or dispatching agents (use the [Chief of Staff Agent](https://github.com/bhaweshtibrewal/chief-of-staff-agent)) or daily checks, accounts and renewals (use the [Operations Manager Agent](https://github.com/bhaweshtibrewal/operations-manager-agent)).
+
+<details>
+<summary><b>Everything it does, in full</b></summary>
+
+### It finds your promises, you do not have to keep a list
 
 Nobody writes down "I'll send it by Friday". Point it at an export of your sent mail or a WhatsApp chat:
 
@@ -36,21 +41,16 @@ $ python3 -I find_promises.py sent.mbox --me <your address>
 It works out which Friday you meant from the day you wrote. It reads seven languages and marks what may be a meeting or
 somebody else's job. It runs on your machine and shows counts only. It cannot hear a promise made in a call.
 
-<h3>One cause, one fix, then a check</h3>
+### One cause, one fix, then a check
 
 A chat gives you five process tips. Here a small script counts your own late promises by cause and names the one that
 costs the most days. Weeks later it compares before and since and tells you to keep the fix, wait or take it out. The
-picture above is a real run on the invented lists in `examples/`.
+picture at the top is a real run on the invented lists in `examples/`.
 
-<h3>Fifteen minutes on a Friday</h3>
+### Fifteen minutes on a Friday
 
 The guide shows where promises hide in mail, calendar and code, gives twelve causes with a first fix for each and
 drafts the message to whoever waited.
-
-**What it won't do:** running the day or dispatching agents (use the [Chief of Staff Agent](https://github.com/bhaweshtibrewal/chief-of-staff-agent)) or daily checks, accounts and renewals (use the [Operations Manager Agent](https://github.com/bhaweshtibrewal/operations-manager-agent)).
-
-<details>
-<summary><b>Everything it does, in full</b></summary>
 
 1. **The Friday review.** Kept and late promises, the cause that costs the most days and one change.
 2. **The check of a fix.** Before and since, with "too early" when there are too few promises.
