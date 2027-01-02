@@ -102,3 +102,54 @@ def test_the_draft_goes_into_slips():
                 assert False
             except SystemExit as stop:
                 assert stop.code == 2
+
+
+def mail(body, sender=ME, to="kim" + "@" + "b.example", kind="text/plain"):
+    return (f"From x Wed Apr 15 10:00:00 2026\nFrom: {sender}\nTo: {to}\nDate: Wed, 15 Apr 2026 10:00:00 +0000\n"
+            f"Content-Type: {kind}; charset=utf-8\n\n{body}\n\n")
+
+
+def test_every_line_of_a_chat_message_is_read():
+    chat = ("15/04/2026, 9:00 - Messages are encrypted.\nby Monday\n15/04/2026, 10:00 - Ana: Hi Kim,\nI'll send the plan by Friday\n"
+            "15/04/2026, 10:01 - Kim: ok\nI'll pay tomorrow\n15/04/2026, 10:02 - Kim left\nby Sunday\n")
+    _, out, rows = run({"c.txt": chat}, "Ana")
+    assert "2 messages read, 1 from you" in out and [(r["due"], r["check"]) for r in rows] == [("2026-04-17", "")], (out, rows)
+    assert run({"c.txt": "15/04/2026, 10:00 a. m. - Ana: lo mando mañana\n"}, "Ana")[2][0]["due"] == "2026-04-16"
+
+
+def test_the_first_day_is_the_first_in_the_line():
+    assert day("the draft tomorrow and the final on 14 May") == ["2026-04-16", "2026-05-14"]
+    assert day("on Friday 24 April") == ["2026-04-24"] and day("Friday, the 24th of April") == ["2026-04-24"] and day("24 April (Friday)") == ["2026-04-24"]
+    assert day("by end of day Friday") == ["2026-04-17"] and day("by the end of the day tomorrow") == ["2026-04-16"]
+    assert day("by end of day") == ["2026-04-15"] and day("Friday next week") == ["2026-04-24"] and day("tomorrow (Thursday)") == ["2026-04-16"]
+    assert day("Friday 03/05") == [None] and day("A by Friday, B on 24 April") == ["2026-04-17", "2026-04-24"]
+    assert "round the clock" in fp.days_in("we help you 24/7", WED, None)[0][1]
+
+
+def test_a_past_day_does_not_hide_the_promise():
+    rows = run({"c.txt": "15/04/2026, 10:00 - Ana: As agreed on 14 April, I'll send it by Friday\n15/04/2026, 10:01 - Ana: I sent it on 14 April\n"}, "Ana")[2]
+    assert [(r["due"], r["check"]) for r in rows] == [("2026-04-17", "")], rows
+
+
+def test_only_your_own_mail():
+    box = mail("I'll send A by Friday.", "Joana <jo" + ME + ">") + mail("I'll send B by Friday.", "Ana <" + ME.upper() + ">") + mail("I'll send C by Friday.", ME + ".br")
+    for me in (ME, "ana"):
+        assert ["B" in r["item"] for r in run({"m.mbox": box.replace(ME + ".br", "x" + "@" + "c.example")}, me)[2]] == [True], me
+    assert len(run({"m.mbox": box}, ME)[2]) == 1
+
+
+def test_answers_under_a_quote_lists_and_web_mail():
+    under = "On Tue, 14 Apr 2026, Kim wrote:\n> by Monday?\n\nI'll send it by Friday."
+    wrapped = "Thanks.\nOn Wed, Apr 15, 2026 at 10:00 AM Kim Long <kim" + "@" + "b.example>\nwrote:\n> by Monday?"
+    rows = run({"m.mbox": mail(under) + mail(wrapped) + mail("You will have:\nI'll send\n- the draft by Friday\n- the deck by Monday")
+                + mail("<p>I&#39;ll send the&nbsp;file by Friday</p>", kind="text/html")})[2]
+    assert [(r["item"], r["due"]) for r in rows] == [("I'll send it by Friday.", "2026-04-17"), ("the draft by Friday", "2026-04-17"),
+                                                     ("the deck by Monday", "2026-04-20"), ("I'll send the file by Friday", "2026-04-17")], rows
+    assert not rows[-1]["check"]
+    assert not run({"c.txt": "15/04/2026, 10:00 - Ana: I’ll send it tomorrow\n"}, "Ana")[2][0]["check"]
+
+
+def test_a_file_that_gives_nothing_is_named():
+    out = run({"a.mbox": mail("I'll send it by Friday."), "c.txt": "15/04/2026, 10:00 - Ana: tomorrow\n"})[1]
+    assert "NOT READ  file 2" in out, out
+    assert "NOT READ  file 2" in run({"a.txt": "15/04/2026, 10:00 - Ana: tomorrow\n", "b.txt": "notes\n"}, "Ana")[1]

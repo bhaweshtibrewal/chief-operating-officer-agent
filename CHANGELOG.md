@@ -2,6 +2,16 @@
 
 All notable changes to Chief operating officer are listed here. Versions follow semantic versioning.
 
+## v0.6.3
+
+- `find_promises.py` reads every line of a chat message. Before, only the first line of a longer message was read.
+- It finds a promise in a line that also names an earlier day, such as "As agreed on 14 April, I'll send it by Friday". Such a line was left out without a word.
+- With two days in one line it takes the one that stands first, as it says. "Friday 24 April" and "end of day Friday" are one day.
+- It reads only your own mail: `--me ana` no longer takes the mail of Joana.
+- It reads an answer written under the quoted mail, keeps the items of a list apart and understands web mail with coded signs and curly apostrophes. It marks 24/7 for a check.
+- It reads chat times such as 10:00 a. m. and names a file in which it found no message.
+- `slips.py` no longer says "none this week" when one big accident stands above a cause that keeps coming back. With two fixes for one cause the newest one decides, in any order of the file.
+
 ## v0.6.2
 
 - The public text no longer names specific AI tools: it says any AI assistant or agent.

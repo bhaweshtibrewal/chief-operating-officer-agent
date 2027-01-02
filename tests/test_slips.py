@@ -82,3 +82,17 @@ def test_a_fix_that_does_nothing_is_called_out():
     out = run(HEAD + before + after, "guess,Try harder,2026-04-19\n")[1]
     assert "NO GAIN" in out and "Replace it" in out
     assert "needs a cause from the list and a past date" in run(HEAD + before, "guess,x,2027-01-01\n")[1]
+
+
+def test_one_accident_does_not_hide_a_cause_that_comes_back():
+    rows = "D,z,2026-04-10,2026-05-05,broke\n" + "".join(f"{i},x,2026-05-01,2026-05-05,guess\n" for i in "ABC")
+    out = run(HEAD + rows)[1]
+    assert "CAUSE     broke: 1 of 4 late, 25 days lost" in out and "ONE FIX   guess: " in out, out
+
+
+def test_the_newest_fix_decides_in_any_order():
+    rows = "".join(f"a{i},B,2026-04-{i:02d},2026-04-{i + 2:02d},guess\n" for i in range(1, 28))
+    old, new = "guess,Try harder,2026-04-12\n", "guess,Quote the real time,2026-04-26\n"
+    for fixes in (old + new, new + old):
+        out = run(HEAD + rows, fixes)[1]
+        assert "TOO EARLY guess" in out and "ONE FIX   none this week. The causes above" in out, out

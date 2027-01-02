@@ -180,7 +180,7 @@ def main(argv=None):
     for who, count in people.most_common():
         if count > 1:
             print(f"AGAIN     {who}: {count} promises late in {args.weeks} weeks. They have noticed. Say so before they do")
-    fixes, causes = {}, collections.defaultdict(list)
+    fixes, newest, causes = {}, {}, collections.defaultdict(list)
     for p in late:
         if p["cause"]:
             causes[p["cause"]].append(slipped(p, today))
@@ -194,12 +194,14 @@ def main(argv=None):
                 bad.append(f"fixes line {row['_line']}: needs a cause from the list and a past date like 2026-12-31")
                 continue
             word, text = fix_result(rows, cause, began, today)
-            fixes[cause] = word
+            if began >= newest.get(cause, began):
+                fixes[cause], newest[cause] = word, began
             print(f"{word:<9} {cause}, fixed {began} with \"{row['fix']}\": {text}")
     if not order:
         print("No late promise with a cause, so there is nothing to fix from this list")
     else:
-        pick = next((c for c in order if fixes.get(c) not in ("TOO EARLY", "HELPS")), None)
+        free = [c for c in order if fixes.get(c) not in ("TOO EARLY", "HELPS")]
+        pick = next((c for c in free if len(causes[c]) > 1), free[0] if free else None)
         if pick is None:
             print("ONE FIX   none this week. The causes above have a fix already. Give it time")
         elif len(causes[pick]) < 2:

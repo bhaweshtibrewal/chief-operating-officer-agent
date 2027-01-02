@@ -21,6 +21,7 @@ import datetime as dt
 import email
 import email.policy
 import email.utils
+import html
 import mailbox
 import pathlib
 import re
@@ -55,7 +56,11 @@ MINE = re.compile(r"\b(i'?ll|we'?ll|i will|we will|you(?:'ll| will) (?:have|get|
                   r"(?:te|le|os|les) (?:envío|enviaré|mando|mandaré)|enviaré|lo tendrás|(?:te |lhe )?envio|enviarei|vou enviar|mando|"
                   r"(?:ti |vi |le )?(?:invio|invierò|mando|manderò)|ik (?:stuur|zal|lever|maak)|wij (?:sturen|leveren))\b", re.I)
 THEIRS = re.compile(r"\?\s*$|\b(?:can|could|would|will) you\b|\bplease\b|\bbitte\b|\bpor favor\b|\bs'il (?:vous|te)\b|\bper favore\b|\balstublieft\b|^(?:were|was|did)\b", re.I)
-CHAT = re.compile(r"^\[?(\d{1,4})[/.-](\d{1,2})[/.-](\d{2,4}),? \d{1,2}[:.]\d{2}(?:[:.]\d{2})?(?: ?[AaPp]\.?[Mm]\.?)?\]?(?: -)? ([^:]{1,60}): (.*)$")
+CHAT_TIME = r"^\[?(\d{1,4})[/.-](\d{1,2})[/.-](\d{2,4}),? \d{1,2}[:.]\d{2}(?:[:.]\d{2})?(?: ?[AaPp]\.? ?[Mm]\.?)?\]?(?: -)? "
+CHAT = re.compile(CHAT_TIME + r"([^:]{1,60}): (.*)$")
+JOIN = r"[\s,(]*(?:(?:on|the|den|dem|der|le|il|el|de|o)\s+)?"  # what may stand between a weekday and its date
+NOTICE = re.compile(CHAT_TIME)  # a line of the app itself: somebody joined, messages are encrypted
+WROTE = re.compile(r"(on|am|le|el|em|il|op)\b.{8,120}(wrote|schrieb|écrit|escribió|escreveu|ha scritto|schreef).*:\s*$", re.I)
 
 
 def stop(message):
@@ -83,60 +88,90 @@ def ahead(said, month, day):
 
 
 def days_in(text, said, order):
-    """[(day, what is unsure)] for each day named in the text, seen from the day it was written."""
+    """[(day, what is unsure)] for each day named in the text, in the order of the text, seen from the day it was written."""
     found, low = [], text.lower().replace("’", "'")
-    low = re.sub(r"\b(?:guten|heute|gestern) morgen\b|\b(?:por|de|esta) (?:la )?mañana\b", " ", low)  # morning, not tomorrow
-    for y, m, d in RE_ISO.findall(low):
-        found.append((make(int(y), int(m), int(d)), ""))
-    low = RE_ISO.sub(" ", low)
+    blank = lambda m: " " * len(m[0])  # the places in the text stay the same
+    add = lambda m, kind, day, unsure="": found.append((m.start(), m.end(), kind, day, unsure))
+    low = re.sub(r"\b(?:guten|heute|gestern) morgen\b|\b(?:por|de|esta) (?:la )?mañana\b", blank, low)  # morning, not tomorrow
+    for m in RE_ISO.finditer(low):
+        add(m, "date", make(int(m[1]), int(m[2]), int(m[3])))
+    low = RE_ISO.sub(blank, low)
     for m in RE_NAMED.finditer(low):
         d, mon = int(m[1] or m[4]), MONTH[(m[2] or m[3]).lower()]
-        found.append((make(int(m[5]), mon, d) if m[5] else ahead(said, mon, d), ""))
-    low = RE_NAMED.sub(" ", low)
+        add(m, "date", make(int(m[5]), mon, d) if m[5] else ahead(said, mon, d))
+    low = RE_NAMED.sub(blank, low)
     for m in RE_NUM.finditer(low):
         a, b, y = int(m[1]), int(m[3]), m[4]
         if not y and (m[2] == "." and not low[m.end():m.end() + 1] == "."):
             continue  # 2.5 is a number, 2.5. is a day
         how = order or ("dmy" if a > 12 or m[2] == "." or a == b else "mdy" if b > 12 else None)
         if how is None:
-            found.append((None, f"{m[0]} can be read two ways, run again with --dates"))
+            add(m, "date", None, f"{m[0]} can be read two ways, run again with --dates")
             continue
         d, mon = (a, b) if how == "dmy" else (b, a)
-        found.append((make(full_year(y), mon, d) if y else ahead(said, mon, d) if 1 <= mon <= 12 else None, ""))
-    for n, unit in RE_IN.findall(low):
-        found.append((said + dt.timedelta(days=int(n) * UNITS[unit.lower()]), ""))
-    if re.search(rf"(?<!\w)(?:{TOMORROW})(?!\w)", low):
-        found.append((said + dt.timedelta(days=1), ""))
-    if re.search(rf"(?<!\w)(?:{TODAY})(?!\w)", low):
-        found.append((said, ""))
+        add(m, "date", make(full_year(y), mon, d) if y else ahead(said, mon, d) if 1 <= mon <= 12 else None, "24/7: a day or round the clock?" if m[0] == "24/7" else "")
+    for m in RE_IN.finditer(low):
+        add(m, "in", said + dt.timedelta(days=int(m[1]) * UNITS[m[2].lower()]))
+    for m in re.finditer(rf"(?<!\w)(?:{TOMORROW})(?!\w)", low):
+        add(m, "tomorrow", said + dt.timedelta(days=1))
+    for m in re.finditer(rf"(?<!\w)(?:{TODAY})(?!\w)", low):
+        add(m, "end of day" if m[0].startswith("by") else "today", said)
     friday = said + dt.timedelta(days=4 - said.weekday())
-    if re.search(rf"(?<!\w)(?:{NEXTWEEK})(?!\w)", low):
-        found.append((friday + dt.timedelta(days=7), "next week, taken as its Friday"))
-    elif re.search(rf"(?<!\w)(?:{THISWEEK})(?!\w)", low):
-        found.append((friday if friday >= said else friday + dt.timedelta(days=7), "the week, taken as its Friday"))
+    week = re.search(rf"(?<!\w)(?:{NEXTWEEK})(?!\w)", low)
+    if week:
+        add(week, "date", friday + dt.timedelta(days=7), "next week, taken as its Friday")
+    else:
+        week = re.search(rf"(?<!\w)(?:{THISWEEK})(?!\w)", low)
+        if week:
+            add(week, "date", friday if friday >= said else friday + dt.timedelta(days=7), "the week, taken as its Friday")
     for m in RE_DAY.finditer(low):
         gap = (DAY[m[2].lower()] - said.weekday() - 1) % 7 + 1  # the next one after today
         if m[1] or m[3]:
-            found.append((said + dt.timedelta(days=(7 - said.weekday()) + DAY[m[2].lower()]), "\"next\" weekday: this week or the week after?"))
+            add(m, "weekday", said + dt.timedelta(days=(7 - said.weekday()) + DAY[m[2].lower()]), "\"next\" weekday: this week or the week after?")
         else:
-            found.append((said + dt.timedelta(days=gap), "said on the same weekday: that day or a week later?" if gap == 7 else ""))
-    return [(d, w) for d, w in found if d or w]
+            add(m, "weekday", said + dt.timedelta(days=gap), "said on the same weekday: that day or a week later?" if gap == 7 else "")
+    found = sorted((f for f in found if f[3] or f[4]), key=lambda f: f[:2])
+    out = []
+    for n, (start, end, kind, day, unsure) in enumerate(found):
+        after, before = found[n + 1] if n + 1 < len(found) else None, found[n - 1] if n else None
+        if after and kind in ("weekday", "end of day") and (after[2] == "date" or kind == "end of day") and re.fullmatch(JOIN, low[end:after[0]]):
+            continue  # Friday 24 April, end of day Friday: one day, and the second part says which
+        if before and kind == "weekday" and before[2] == "date" and re.fullmatch(r"\s*\(\s*", low[before[1]:start]):
+            continue  # 24 April (Friday)
+        if day is None or day not in [d for d, _ in out]:
+            out.append((day, unsure))
+    return out
 
 
 def own_text(body):
-    """The words you wrote: no quoted answer and nothing under the signature mark."""
-    out = []
-    for line in body.splitlines():
-        if line.rstrip("\r") in ("--", "-- ") or re.match(r"^(-{3,}.*(original|weitergeleitet|forwarded)|_{10,}|(on|am|le|el|em|il|op)\b.{8,120}(wrote|schrieb|écrit|escribió|escreveu|ha scritto|schreef).*:\s*$)", line.strip(), re.I):
+    """The words you wrote: no quoted answer and nothing under the signature mark. An answer under the quote is read too."""
+    out, lines, n = [], body.splitlines(), 0
+    while n < len(lines):
+        line, n = lines[n], n + 1
+        if line.rstrip("\r") in ("--", "-- ") or re.match(r"^(-{3,}.*(original|weitergeleitet|forwarded)|_{10,})", line.strip(), re.I):
             break
+        one, two = WROTE.match(line.strip()), WROTE.match(" ".join(x.strip() for x in lines[n - 1:n + 1]))
+        if one or two:
+            after = n if one else n + 1
+            if next((lines[k] for k in range(after, len(lines)) if lines[k].strip()), "").lstrip().startswith(">"):
+                n = after  # the quote is marked line by line, so what comes under it is yours
+                continue
+            if one:
+                break
         if not line.lstrip().startswith(">"):
             out.append(line)
     return "\n".join(out)
 
 
+def is_me(me, sender):
+    """Your whole name or address in the From line: ana is not Joana."""
+    sender = sender.lower()
+    return bool(re.search((r"(?<![\w.+-])" if me[:1].isalnum() else "") + re.escape(me) + (r"(?!\.?[\w-])" if "@" in me else r"(?!\w)"), sender))
+
+
 def sentences(text):
     text = re.sub(r"(?<=\d)\.(?=\s+(?:%s)\b)" % alt(MONTH), "", text, flags=re.I)
-    joined = re.sub(r"(?<![.!?:\n])\n(?=\S)", " ", text)
+    joined = re.sub(r"(?<![.!?:\n])\n(?=\S)(?![-*•] |\d{1,2}[.)] )", " ", text)
     return [" ".join(s.split()) for s in re.split(r"(?<=[.!?])\s+|\n+", joined) if s.strip()]
 
 
@@ -152,7 +187,7 @@ def mails(path, me):
         total += 1
         try:
             msg = email.message_from_bytes(data, policy=email.policy.default)
-            if me not in str(msg.get("From", "")).lower():
+            if not is_me(me, str(msg.get("From", ""))):
                 continue
             day = email.utils.parsedate_to_datetime(str(msg["Date"])).date()
             to = [a.lower() for _, a in email.utils.getaddresses([str(msg.get("To", ""))]) if a]
@@ -160,6 +195,7 @@ def mails(path, me):
             text = part.get_content() if part else ""
             if part and part.get_content_type() == "text/html":
                 text = re.sub(r"<[^>]+>", " ", re.sub(r"(?is)<blockquote.*|<(style|script)\b.*?</\1>", " ", re.sub(r"(?i)<br\s*/?>|</p>|</div>", "\n", text)))
+                text = html.unescape(text)
             out.append((day, to[0] if to else "", own_text(text)))
         except (TypeError, ValueError, LookupError, AttributeError, KeyError):
             odd += 1
@@ -167,17 +203,26 @@ def mails(path, me):
 
 
 def chats(paths, me, order):
-    parts, total = [], 0
+    parts, total, empty = [], 0, []
     for n, path in enumerate(paths, 1):
         try:
             text = pathlib.Path(path).read_text(encoding="utf-8-sig")
         except (OSError, UnicodeDecodeError) as e:
             stop(f"cannot read file {n} ({e.__class__.__name__})")
+        mine, before = None, total
         for line in text.splitlines():
-            m = CHAT.match(re.sub("[‎‏‪-‮]", "", line).replace(" ", " ").replace(" ", " "))
+            line = re.sub("[‎‏‪-‮]", "", line).replace(" ", " ").replace(" ", " ")
+            m = CHAT.match(line)
             if m:
                 total += 1
-                parts.append((m[1], int(m[2]), m[3], m[4].strip().lower() == me, f"chat {n}", m[5]))
+                mine = [m[1], int(m[2]), m[3], m[4].strip().lower() == me, f"chat {n}", m[5]]
+                parts.append(mine)
+            elif NOTICE.match(line):
+                mine = None
+            elif mine:
+                mine[5] += "\n" + line  # a message of several lines
+        if total == before:
+            empty.append(n)
     short = [(int(a), b) for a, b, *_ in parts if len(a) < 4]
     if any(a > 12 for a, _ in short):
         order = order or "dmy"
@@ -190,7 +235,7 @@ def chats(paths, me, order):
         day = make(int(a), b, int(c)) if len(a) == 4 else make(full_year(c), *((b, int(a)) if order != "mdy" else (int(a), b)))
         if mine and day:
             out.append((day, to, text))
-    return out, total, order
+    return out, total, order, empty
 
 
 def main(argv=None):
@@ -207,15 +252,17 @@ def main(argv=None):
         if not pathlib.Path(f).exists():
             stop(f"there is no {f}")
     me, order, odd = a.me.strip().lower(), a.dates, 0
+    empty = []
     first = pathlib.Path(a.files[0])
     is_mail = first.is_dir() or first.read_bytes()[:5] == b"From "
     if is_mail:
         sent, total = [], 0
-        for f in a.files:
+        for place, f in enumerate(a.files, 1):
             some, n, bad = mails(f, me)
+            empty += [] if n else [place]
             sent, total, odd = sent + some, total + n, odd + bad
     else:
-        sent, total, order = chats(a.files, me, order)
+        sent, total, order, empty = chats(a.files, me, order)
     if not total:
         stop("no message found. Is it an .mbox, a folder of .eml files or a WhatsApp chat as text?")
     if not sent:
@@ -226,16 +273,14 @@ def main(argv=None):
         if a.since and said < a.since:
             continue
         for s in sentences(text):
-            days = days_in(s, said, order)
+            days = [(d, w) for d, w in days_in(s, said, order) if d is None or d >= said]  # an earlier day tells about the past
             if not days:
                 continue
             due, unsure = days[0]
             notes = [w for w in [unsure] if w]
-            if due and due < said:
-                continue  # it tells about the past
             if len(days) > 1:
                 notes.append("two days in one line, the first is taken")
-            if not MINE.search(s) or THEIRS.search(s):
+            if not MINE.search(s.replace("’", "'")) or THEIRS.search(s):
                 notes.append("your promise, theirs or a meeting?")
             later = next((d for d, t, _ in sent[i + 1:] if t == to and d > said), None)
             rows.append([s.lstrip("-* ")[:100], to, due or "", "", "", said, later or "", "; ".join(notes)])
@@ -243,6 +288,8 @@ def main(argv=None):
     print(f"{total} messages read, {len(sent)} from you, {span}")
     if odd:
         print(f"NOT READ  {odd} mail(s) with no readable date or text")
+    for n in empty:
+        print(f"NOT READ  file {n}: no message found in it. Mail and chats take one run each")
     if not rows:
         print("No line with a day in it. Promises without a day are a finding too: the cause is called no-date")
         return 1
